@@ -1,0 +1,8 @@
+{% extends "base.html" %}{% block content %}<h2>Incoming requests (my materials)</h2>
+<table><tr><th>Material</th><th>From</th><th>Qty</th><th>Message</th><th>Status</th><th></th></tr>
+{% for r in incoming %}<tr><td>{{r.material.name}}</td><td>{{r.receiver.name}}</td><td>{{r.quantity}} {{r.material.unit}}</td><td>{{r.message}}</td><td>{{r.status}}</td>
+<td>{% if r.status=='pending' %}<form class="inline" method="post" action="{{url_for('handle_request',rid=r.id,action='approve')}}"><button class="btn">Accept</button></form>
+<form class="inline" method="post" action="{{url_for('handle_request',rid=r.id,action='reject')}}"><button class="btn danger">Reject</button></form>{% endif %}</td></tr>
+{% else %}<tr><td colspan="6">None</td></tr>{% endfor %}</table>
+<h2>My requests</h2><table><tr><th>Material</th><th>Qty</th><th>Status</th><th>Date</th></tr>
+{% for r in outgoing %}<tr><td><a href="{{url_for('material',mid=r.material_id)}}">{{r.material.name}}</a></td><td>{{r.quantity}}</td><td>{{r.status}}</td><td>{{r.created.strftime('%d %b %Y')}}</td></tr>{% else %}<tr><td colspan="4">None</td></tr>{% endfor %}</table>{% endblock %}

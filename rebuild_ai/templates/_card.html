@@ -1,0 +1,7 @@
+<div class="card">
+{% if m.image %}<img src="{{ url_for('static', filename='uploads/'+m.image) }}">{% else %}<div class="noimg">No image</div>{% endif %}
+<h3><a href="{{ url_for('material', mid=m.id) }}">{{ m.name }}</a></h3>
+<p><span class="tag">{{ m.category }}</span> <span class="tag">{{ m.condition }}</span>
+<span class="tag {{ 'free' if m.price==0 else '' }}">{{ 'FREE' if m.price==0 else '&#8377;%.0f'|format(m.price) }}</span></p>
+<p>{{ m.quantity }} {{ m.unit }} &middot; {{ m.address or 'Location n/a' }}{% if dist is defined and dist is not none %} &middot; {{ dist }} km{% endif %}</p>
+</div>

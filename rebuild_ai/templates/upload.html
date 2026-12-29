@@ -1,0 +1,19 @@
+{% extends "base.html" %}{% block content %}
+<form method="post" enctype="multipart/form-data" class="form wide"><h2>Donate / List Material</h2>
+<label>Photo (AI will identify the material)<input type="file" name="image" id="image" accept="image/*"></label>
+<div id="ai" class="ai" style="display:none"></div>
+<label>Material name<input name="name" required placeholder="e.g. Red clay bricks"></label>
+<label>Category<select name="category" id="category"><option value="">Auto (from AI)</option>{% for c in CATEGORIES %}<option>{{c}}</option>{% endfor %}</select></label>
+<div class="row"><label>Quantity<input type="number" step="any" min="0" name="quantity" required></label>
+<label>Unit<select name="unit"><option>pcs</option><option>bags</option><option>kg</option><option>sq.ft</option><option>m</option><option>sheets</option></select></label></div>
+<div class="row"><label>Condition<select name="condition">{% for c in CONDITIONS %}<option>{{c}}</option>{% endfor %}</select></label>
+<label>Price (&#8377;, 0 = free)<input type="number" step="any" min="0" name="price" value="0"></label></div>
+<label>Description<textarea name="description" rows="3"></textarea></label>
+{% include "_loc.html" %}<button class="btn">Publish</button></form>
+{% endblock %}{% block scripts %}{% include "_locjs.html" %}
+<script>document.getElementById('image').addEventListener('change',async e=>{const f=e.target.files[0];if(!f)return;
+const fd=new FormData();fd.append('image',f);const box=document.getElementById('ai');box.style.display='block';box.innerText='Analysing image...';
+const r=await fetch('/api/identify',{method:'POST',body:fd});const j=await r.json();
+if(j.error){box.innerText=j.error;return;}
+box.innerText='AI detected: '+j.label+' ('+Math.round(j.confidence*100)+'% confidence, '+j.model+')';
+const sel=document.getElementById('category');if([...sel.options].some(o=>o.value===j.label))sel.value=j.label;});</script>{% endblock %}

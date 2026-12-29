@@ -1,0 +1,22 @@
+{% extends "base.html" %}{% block content %}<div class="detail">
+<div>{% if m.image %}<img class="big" src="{{ url_for('static', filename='uploads/'+m.image) }}">{% endif %}<div id="map"></div></div>
+<div><h2>{{m.name}}</h2>
+<p><span class="tag">{{m.category}}</span> <span class="tag">{{m.condition}}</span> <span class="tag">{{m.status}}</span>
+<span class="tag {{'free' if m.price==0}}">{{'FREE' if m.price==0 else '&#8377;%.0f per unit'|format(m.price)}}</span></p>
+<p><b>Available:</b> {{m.quantity}} {{m.unit}} (listed {{m.initial_qty}})</p><p>{{m.description}}</p>
+<p><b>Location:</b> {{m.address or 'n/a'}}</p>
+{% if m.ai_label %}<p class="ai">AI identified: {{m.ai_label}} ({{ (m.ai_conf*100)|round|int }}%)</p>{% endif %}
+<p><b>Donor:</b> {{m.donor.name}}</p>
+{% if user and user.id==m.donor_id %}
+<form method="post" action="{{url_for('update_material',mid=m.id)}}" class="inline"><input type="number" step="any" name="quantity" value="{{m.quantity}}">
+<select name="status">{% for s in ['available','reserved','donated'] %}<option {{'selected' if m.status==s}}>{{s}}</option>{% endfor %}</select><button class="btn">Update availability</button></form>
+<form method="post" action="{{url_for('delete_material',mid=m.id)}}" onsubmit="return confirm('Delete?')"><button class="btn danger">Delete</button></form>
+{% elif user and m.status=='available' %}
+<form method="post" action="{{url_for('make_request',mid=m.id)}}" class="form"><h3>Request this material</h3>
+<label>Quantity<input type="number" step="any" min="0" max="{{m.quantity}}" name="quantity" required></label>
+<label>Message<textarea name="message" rows="2"></textarea></label><button class="btn">Send request</button></form>
+{% elif not user %}<p><a href="{{url_for('login')}}">Log in</a> to request.</p>{% endif %}</div></div>
+{% endblock %}{% block scripts %}{% if MAPS_KEY and m.lat %}<script>
+function initMap(){const p={lat:{{m.lat}},lng:{{m.lng}}};const mp=new google.maps.Map(document.getElementById('map'),{center:p,zoom:13});new google.maps.Marker({position:p,map:mp});}</script>
+<script src="https://maps.googleapis.com/maps/api/js?key={{MAPS_KEY}}&callback=initMap" async defer></script>
+{% elif m.lat %}<p class="muted">Coordinates: {{m.lat}}, {{m.lng}} - <a target="_blank" href="https://www.google.com/maps?q={{m.lat}},{{m.lng}}">open in Google Maps</a></p>{% endif %}{% endblock %}

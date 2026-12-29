@@ -1,0 +1,10 @@
+{% extends "base.html" %}{% block content %}<h2>Admin Dashboard</h2>
+<section class="stats"><div><b>{{stats.users}}</b>Users</div><div><b>{{stats.listed}}</b>Materials</div><div><b>{{reqs|length}}</b>Requests</div><div><b>{{stats.kg}} kg</b>Recovered</div></section>
+<h3>Users</h3><table><tr><th>ID</th><th>Name</th><th>Email</th><th>Role</th><th>Active</th><th></th></tr>
+{% for u in users %}<tr><td>{{u.id}}</td><td>{{u.name}}</td><td>{{u.email}}</td><td>{{u.role}}</td><td>{{u.active}}</td>
+<td>{% if u.role!='admin' %}<form method="post" action="{{url_for('toggle_user',uid=u.id)}}"><button class="btn alt">{{'Disable' if u.active else 'Enable'}}</button></form>{% endif %}</td></tr>{% endfor %}</table>
+<h3>Materials</h3><table><tr><th>Name</th><th>Donor</th><th>Qty</th><th>Status</th><th></th></tr>
+{% for m in materials %}<tr><td><a href="{{url_for('material',mid=m.id)}}">{{m.name}}</a></td><td>{{m.donor.name}}</td><td>{{m.quantity}} {{m.unit}}</td><td>{{m.status}}</td>
+<td><form method="post" action="{{url_for('delete_material',mid=m.id)}}"><button class="btn danger">Delete</button></form></td></tr>{% endfor %}</table>
+<h3>Requests</h3><table><tr><th>Material</th><th>Receiver</th><th>Qty</th><th>Status</th></tr>
+{% for r in reqs %}<tr><td>{{r.material.name}}</td><td>{{r.receiver.name}}</td><td>{{r.quantity}}</td><td>{{r.status}}</td></tr>{% endfor %}</table>{% endblock %}

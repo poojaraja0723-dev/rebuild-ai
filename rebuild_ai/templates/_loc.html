@@ -1,0 +1,5 @@
+<label>Address / Area<input name="address" id="address"></label>
+<input type="hidden" name="lat" id="lat"><input type="hidden" name="lng" id="lng">
+<button type="button" class="btn alt" onclick="useMyLocation()">&#128205; Use my current location</button>
+<p id="locmsg" class="muted">{% if MAPS_KEY %}Click the map to pin the location.{% else %}Add a Google Maps key in config.py to enable the map. GPS button still works.{% endif %}</p>
+<div id="map"></div>

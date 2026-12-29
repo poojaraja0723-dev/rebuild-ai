@@ -1,0 +1,13 @@
+{% extends "base.html" %}{% block content %}<h2>Search Materials</h2>
+<form class="filters" method="get"><input name="q" placeholder="Search..." value="{{args.get('q','')}}">
+<select name="category"><option value="">All categories</option>{% for c in CATEGORIES %}<option {{'selected' if args.get('category')==c}}>{{c}}</option>{% endfor %}</select>
+<select name="condition"><option value="">Any condition</option>{% for c in CONDITIONS %}<option {{'selected' if args.get('condition')==c}}>{{c}}</option>{% endfor %}</select>
+<label><input type="checkbox" name="free" value="1" {{'checked' if args.get('free')}}> Free only</label>
+<input type="number" name="radius" placeholder="Radius km" value="{{args.get('radius','')}}">
+<input type="hidden" name="lat" id="lat" value="{{args.get('lat','')}}"><input type="hidden" name="lng" id="lng" value="{{args.get('lng','')}}">
+<button type="button" class="btn alt" onclick="useMyLocation()">&#128205; Near me</button><button class="btn">Search</button></form>
+<p id="locmsg" class="muted"></p><div id="map" style="display:none"></div>
+<div class="grid">{% for m, dist in items %}{% include "_card.html" %}{% else %}<p>No materials found.</p>{% endfor %}</div>
+{% endblock %}{% block scripts %}<script>
+function useMyLocation(){navigator.geolocation.getCurrentPosition(p=>{document.getElementById('lat').value=p.coords.latitude;document.getElementById('lng').value=p.coords.longitude;
+document.getElementById('locmsg').innerText='Location captured - click Search (set a radius to filter).';},()=>alert('Location denied'));}</script>{% endblock %}

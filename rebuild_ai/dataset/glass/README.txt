@@ -1,0 +1,1 @@
+Put glass images here, then run train_model.py

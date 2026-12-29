@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block content %}<h2>Welcome, {{user.name}}</h2>
+<section class="stats"><div><b>{{stats.kg}} kg</b>Platform waste recovered</div><div><b>{{stats.co2}} kg</b>CO&#8322; avoided (est.)</div><div><b>{{stats.donated}}</b>Approved exchanges</div></section>
+<h3>My listings</h3><table><tr><th>Name</th><th>Category</th><th>Qty left</th><th>Status</th><th></th></tr>
+{% for m in mine %}<tr><td><a href="{{url_for('material',mid=m.id)}}">{{m.name}}</a></td><td>{{m.category}}</td><td>{{m.quantity}} / {{m.initial_qty}} {{m.unit}}</td><td>{{m.status}}</td>
+<td><form method="post" action="{{url_for('delete_material',mid=m.id)}}"><button class="btn danger">Delete</button></form></td></tr>{% else %}<tr><td colspan="5">Nothing listed yet.</td></tr>{% endfor %}</table>
+<h3>Recovered by category (units)</h3><div class="bars">{% for c,q in stats.by_cat.items() %}<div><span>{{c}}</span><i style="width:{{ [q*4,300]|min }}px"></i> {{q}}</div>{% endfor %}</div>
+{% endblock %}

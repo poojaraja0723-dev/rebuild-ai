@@ -1,0 +1,11 @@
+{% extends "base.html" %}{% block content %}<h2>My Material Needs (AI matching)</h2>
+<form method="post" class="form wide"><div class="row"><label>Category<select name="category">{% for c in CATEGORIES %}<option>{{c}}</option>{% endfor %}</select></label>
+<label>Quantity needed<input type="number" step="any" name="quantity" required></label></div>
+<label>Keywords<input name="keywords" placeholder="e.g. red clay, first class"></label>
+<label>Minimum condition<select name="condition">{% for c in CONDITIONS|reverse %}<option>{{c}}</option>{% endfor %}</select></label>
+{% include "_loc.html" %}<button class="btn">Save &amp; find matches</button></form>
+{% for n, res in results %}<div class="need"><h3>{{n.category}} - {{n.quantity}} needed {% if n.keywords %}({{n.keywords}}){% endif %}
+<form class="inline" method="post" action="{{url_for('delete_need',nid=n.id)}}"><button class="btn danger">Remove</button></form></h3>
+{% for r in res %}<div class="match"><b>{{r.score}}%</b> match - <a href="{{url_for('material',mid=r.material.id)}}">{{r.material.name}}</a>
+({{r.material.quantity}} {{r.material.unit}}, {{r.material.condition}}{% if r.distance is not none %}, {{r.distance}} km{% endif %})</div>{% else %}<p>No matches yet - you will be notified when one is listed.</p>{% endfor %}</div>{% endfor %}
+{% endblock %}{% block scripts %}{% include "_locjs.html" %}{% endblock %}

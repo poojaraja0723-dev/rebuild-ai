@@ -1,0 +1,1 @@
+Put wood images here, then run train_model.py

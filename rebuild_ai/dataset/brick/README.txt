@@ -1,0 +1,1 @@
+Put brick images here, then run train_model.py

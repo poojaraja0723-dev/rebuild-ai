@@ -1,0 +1,2 @@
+{% extends "base.html" %}{% block content %}<h2>Notifications</h2>
+{% for n in items %}<div class="note {{'' if n.is_read else 'new'}}"><a href="{{n.link or '#'}}">{{n.message}}</a><small>{{n.created.strftime('%d %b %H:%M')}}</small></div>{% else %}<p>No notifications.</p>{% endfor %}{% endblock %}

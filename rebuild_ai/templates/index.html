@@ -1,0 +1,9 @@
+{% extends "base.html" %}{% block content %}
+<section class="hero"><h1>Give construction leftovers a second life</h1>
+<p>Donate or find bricks, cement, wood, steel, tiles and glass near you. AI identifies materials and matches them to needs.</p>
+<a class="btn" href="{{ url_for('search') }}">Find Materials</a> <a class="btn alt" href="{{ url_for('upload') }}">Donate Materials</a></section>
+<section class="stats">
+<div><b>{{ stats.listed }}</b>Listings</div><div><b>{{ stats.donated }}</b>Approved Exchanges</div>
+<div><b>{{ stats.kg }} kg</b>Waste Recovered</div><div><b>{{ stats.co2 }} kg</b>CO&#8322; Avoided (est.)</div></section>
+<h2>Latest materials</h2><div class="grid">{% for m in latest %}{% include "_card.html" %}{% else %}<p>No listings yet.</p>{% endfor %}</div>
+{% endblock %}
